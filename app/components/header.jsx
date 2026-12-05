@@ -4,15 +4,16 @@ below your Name */
 
 "use client";
 import React from "react";
+import config from "../config.json";
 
 const header = () => {
   return (
     <section>
       <div className="flex flex-col items-center justify-center text-center">
         <h1 className="text-amber-50 mb-4 text-6xl sm:text-6xl font-black">
-          <div className="mt-8 text-fuchsia-800 inline-block animate-slideInLeft">
+          <span className="mt-8 text-fuchsia-800 inline-block animate-slideInLeft">
             Hello I'm,
-          </div>
+          </span>
           <br />
           <span className="inline-block animate-slideInLeft">Arjay</span>
         </h1>
@@ -26,8 +27,10 @@ const header = () => {
         </div>
         <br />
         <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center">
-          <button
-            onClick={() => window.open("/resume.pdf", "_blank")}
+          <a
+            href={config["resume-link"]}
+            target="_blank"
+            rel="noopener noreferrer"
             className="
                 bg-white text-black border-2
                 px-8 py-5 rounded-full w-full sm:w-fit
@@ -38,7 +41,7 @@ const header = () => {
                 animate-slideInBottom"
           >
             View Resume
-          </button>
+          </a>
           
           <button
             onClick={() =>
